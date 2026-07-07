@@ -1,0 +1,12 @@
+{
+  "name": "civicease-ai",
+  "version": "1.0.0",
+  "description": "CivicEase AI - Gen AI powered citizen services dashboard",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2"
+  }
+}

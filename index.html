@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="CivicEase AI - Your Generative AI Powered Citizen Companion for access to government services, simplified policies, and grievance reporting.">
+  <title id="meta-title">CivicEase AI - Smart Citizen Portal</title>
+  
+  <!-- Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="styles.css">
+  
+  <!-- Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="dark-theme">
+  <!-- Main Grid Layout -->
+  <div class="app-container">
+    
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" id="app-sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-logo-bg">
+          <i data-lucide="landmark" class="brand-icon"></i>
+        </div>
+        <h1 class="brand-title" id="txt-app-name">CivicEase AI</h1>
+      </div>
+      
+      <nav class="sidebar-nav">
+        <button class="nav-item active" data-target="dashboard" id="nav-btn-dashboard">
+          <i data-lucide="layout-dashboard"></i>
+          <span id="txt-nav-dashboard">Dashboard</span>
+        </button>
+        <button class="nav-item" data-target="companion" id="nav-btn-companion">
+          <i data-lucide="message-square-code"></i>
+          <span id="txt-nav-companion">AI Companion</span>
+        </button>
+        <button class="nav-item" data-target="grievances" id="nav-btn-grievances">
+          <i data-lucide="alert-triangle"></i>
+          <span id="txt-nav-grievances">Report & Track Issues</span>
+        </button>
+        <button class="nav-item" data-target="schemes" id="nav-btn-schemes">
+          <i data-lucide="scroll"></i>
+          <span id="txt-nav-schemes">Schemes & Services</span>
+        </button>
+        <button class="nav-item" data-target="settings" id="nav-btn-settings">
+          <i data-lucide="settings"></i>
+          <span id="txt-nav-settings">Settings & Profile</span>
+        </button>
+      </nav>
+      
+      <div class="sidebar-footer">
+        <div class="user-avatar">
+          <div class="avatar-fallback">C</div>
+          <div class="avatar-info">
+            <span class="user-name">Citizen User</span>
+            <span class="user-role">Verified Profile</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="main-content" id="main-content-scroll">
+      
+      <!-- Top Navbar (Mobile Friendly & Profile Indicator) -->
+      <header class="top-navbar">
+        <div class="mobile-menu-toggle" id="mobile-toggle">
+          <i data-lucide="menu"></i>
+        </div>
+        <div class="navbar-actions">
+          <div class="api-badge offline" id="api-status-badge">
+            <span class="badge-dot"></span>
+            <span id="txt-api-status-text">Running offline assistant (Gemini Mode)</span>
+          </div>
+          <button class="theme-quick-toggle" id="theme-quick-btn" title="Toggle Light/Dark Mode">
+            <i data-lucide="sun"></i>
+          </button>
+          <div class="lang-quick-select">
+            <select id="quick-lang-dropdown" aria-label="Quick language selector">
+              <option value="en">EN</option>
+              <option value="hi">हिन्दी</option>
+              <option value="es">ES</option>
+              <option value="fr">FR</option>
+            </select>
+          </div>
+        </div>
+      </header>
+
+      <!-- Content Views (SPA tabs) -->
+      <div class="content-viewport">
+        
+        <!-- Tab 1: Dashboard -->
+        <section class="tab-view active" id="view-dashboard">
+          <div class="welcome-banner">
+            <h2 id="txt-dash-welcome">Welcome back, Citizen</h2>
+            <p id="txt-dash-subtitle">Access simplified government resources, get AI assistance, and file local issues.</p>
+          </div>
+
+          <!-- Stats Grid -->
+          <div class="stats-grid">
+            <div class="stat-card">
+              <div class="stat-icon-wrapper purple">
+                <i data-lucide="clipboard-list"></i>
+              </div>
+              <div class="stat-details">
+                <h3 class="stat-value" id="stat-active-count">0</h3>
+                <p class="stat-label" id="txt-dash-stat-active">Active Reports</p>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon-wrapper green">
+                <i data-lucide="check-circle-2"></i>
+              </div>
+              <div class="stat-details">
+                <h3 class="stat-value" id="stat-resolved-count">24</h3>
+                <p class="stat-label" id="txt-dash-stat-resolved">Issues Resolved</p>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon-wrapper blue">
+                <i data-lucide="award"></i>
+              </div>
+              <div class="stat-details">
+                <h3 class="stat-value" id="stat-eligible-count">3</h3>
+                <p class="stat-label" id="txt-dash-stat-score">Welfare Schemes Eligible</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Dashboard Highlights Grid -->
+          <div class="dash-grid">
+            <!-- News Section -->
+            <div class="news-container card">
+              <div class="card-header">
+                <h3 id="txt-dash-news-title">Recent Policy Highlights (Simplified)</h3>
+                <p class="card-subheader" id="txt-dash-news-subtitle">Complex bills and guidelines simplified by CivicEase AI.</p>
+              </div>
+              <div class="news-list">
+                <article class="news-item">
+                  <div class="news-meta">
+                    <span class="news-tag health">Health</span>
+                    <span class="news-date">July 2026</span>
+                  </div>
+                  <h4 id="txt-news-item1-title">National Health Security Expansion Act 2026</h4>
+                  <p id="txt-news-item1-desc">Expands premium coverage for families with annual incomes under $60,000. Reduces co-pays by 25% for senior citizens.</p>
+                </article>
+                <article class="news-item">
+                  <div class="news-meta">
+                    <span class="news-tag energy">Energy</span>
+                    <span class="news-date">June 2026</span>
+                  </div>
+                  <h4 id="txt-news-item2-title">Green Energy Home Subsidy Program</h4>
+                  <p id="txt-news-item2-desc">Citizens can receive up to 40% rebate on installation of solar panels or smart heat pumps. Open for applications until Dec 2026.</p>
+                </article>
+                <article class="news-item">
+                  <div class="news-meta">
+                    <span class="news-tag business">Commerce</span>
+                    <span class="news-date">May 2026</span>
+                  </div>
+                  <h4 id="txt-news-item3-title">Unified Business Startup License Portal</h4>
+                  <p id="txt-news-item3-desc">Consolidates municipal, state, and environmental licenses into a single digital application. Average approval time reduced to 7 days.</p>
+                </article>
+              </div>
+            </div>
+
+            <!-- Quick Actions -->
+            <div class="actions-container card">
+              <div class="card-header">
+                <h3 id="txt-quick-actions">Quick Actions</h3>
+              </div>
+              <div class="action-buttons-list">
+                <button class="action-card" data-action="goto-chat">
+                  <div class="action-icon bg-violet">
+                    <i data-lucide="bot"></i>
+                  </div>
+                  <div class="action-text">
+                    <h4 id="txt-action-chat">Chat with AI Companion</h4>
+                    <p>Get instant answers about requirements</p>
+                  </div>
+                  <i data-lucide="chevron-right" class="action-arrow"></i>
+                </button>
+                <button class="action-card" data-action="goto-report">
+                  <div class="action-icon bg-cyan">
+                    <i data-lucide="megaphone"></i>
+                  </div>
+                  <div class="action-text">
+                    <h4 id="txt-action-report">Report Street/Water Issue</h4>
+                    <p>Report local problems in your area</p>
+                  </div>
+                  <i data-lucide="chevron-right" class="action-arrow"></i>
+                </button>
+                <button class="action-card" data-action="goto-eligibility">
+                  <div class="action-icon bg-emerald">
+                    <i data-lucide="sparkles"></i>
+                  </div>
+                  <div class="action-text">
+                    <h4 id="txt-action-check">Check Scheme Eligibility</h4>
+                    <p>Match welfare programs for your profile</p>
+                  </div>
+                  <i data-lucide="chevron-right" class="action-arrow"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Tab 2: AI Companion Chat -->
+        <section class="tab-view" id="view-companion">
+          <div class="chat-container card">
+            <div class="chat-header">
+              <div class="chat-agent-info">
+                <div class="agent-avatar">
+                  <i data-lucide="bot-message-square"></i>
+                  <span class="active-dot"></span>
+                </div>
+                <div>
+                  <h3 id="txt-companion-name">Civic AI Companion</h3>
+                  <p class="agent-status" id="txt-companion-subtitle">Online • Government Assistant</p>
+                </div>
+              </div>
+              <div class="chat-header-actions">
+                <button class="chat-clear-btn" id="chat-clear-history" title="Clear Chat History">
+                  <i data-lucide="trash-2"></i>
+                </button>
+              </div>
+            </div>
+
+            <!-- Suggested Topics -->
+            <div class="suggested-prompts-container">
+              <button class="suggest-btn" data-prompt="What healthcare welfare schemes am I eligible for?">
+                🏥 Healthcare schemes
+              </button>
+              <button class="suggest-btn" data-prompt="What documents do I need to renew my passport?">
+                Passport Renewal
+              </button>
+              <button class="suggest-btn" data-prompt="Draft a complaint letter about solar subsidy application delays.">
+                📝 Draft complaint
+              </button>
+              <button class="suggest-btn" data-prompt="Explain Section 4 of the solar panels rebate guidelines.">
+                Simplify guidelines
+              </button>
+            </div>
+
+            <!-- Chat messages box -->
+            <div class="chat-messages" id="chat-messages-box">
+              <div class="msg bot">
+                <div class="msg-avatar">
+                  <i data-lucide="bot"></i>
+                </div>
+                <div class="msg-bubble">
+                  <p id="txt-chat-welcome">Hello! I am your Civic AI Companion. I can help simplify policy documents, recommend welfare schemes, guide you through application requirements, or help draft public complaints. What can I do for you today?</p>
+                  <span class="msg-time">Just Now</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Input controller -->
+            <div class="chat-input-area">
+              <textarea id="chat-text-input" placeholder="Ask me anything about public services, document requirements, or policies..." rows="1"></textarea>
+              <button class="chat-send-btn" id="chat-send-trigger" disabled>
+                <i data-lucide="send"></i>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Tab 3: Grievances (Issues reporting and tracking) -->
+        <section class="tab-view" id="view-grievances">
+          <div class="section-title-block">
+            <h2 id="txt-grievance-title">Report a Public Grievance</h2>
+            <p id="txt-grievance-subtitle">File an issue in your neighborhood. Our AI will categorize it, assign the correct department, and draft your official letter.</p>
+          </div>
+
+          <div class="sub-tab-navigation">
+            <button class="sub-tab-btn active" data-sub="grievance-form" id="tab-btn-form">New Report</button>
+            <button class="sub-tab-btn" data-sub="grievance-tracker" id="tab-btn-tracker">Active Tracker</button>
+          </div>
+
+          <!-- Grievance Form Panel -->
+          <div class="sub-tab-panel active" id="sub-view-grievance-form">
+            <div class="grievance-layout-grid">
+              
+              <!-- Left Form Column -->
+              <form class="grievance-form-card card" id="grievance-submit-form" onsubmit="return false;">
+                <div class="form-group">
+                  <label for="grievance-title-input" id="lbl-form-title">Issue Title</label>
+                  <input type="text" id="grievance-title-input" placeholder="e.g., Deep Pothole on Maple Street" required>
+                </div>
+                
+                <div class="form-group">
+                  <label for="grievance-category-select" id="lbl-form-category">Category</label>
+                  <select id="grievance-category-select" required>
+                    <option value="" disabled selected id="lbl-form-category-pl">Select Category</option>
+                    <option value="roads">Roads & Public Infrastructure</option>
+                    <option value="waste">Sanitation & Garbage Waste</option>
+                    <option value="water">Water Works & Sewage Supply</option>
+                    <option value="electricity">Power & Electricity Lines</option>
+                    <option value="safety">Public Safety & Defense</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label for="grievance-location-input" id="lbl-form-location">Location / Landmark</label>
+                  <input type="text" id="grievance-location-input" placeholder="e.g., Near Main Market Crossroad" required>
+                </div>
+                
+                <div class="form-group">
+                  <label for="grievance-desc-textarea" id="lbl-form-desc">Description</label>
+                  <textarea id="grievance-desc-textarea" placeholder="Describe the issue in detail. State exact location, length of time, and community impact." rows="4" required></textarea>
+                </div>
+
+                <div class="form-group">
+                  <label id="lbl-form-file">Upload Photo (Optional)</label>
+                  <div class="photo-upload-zone" id="photo-upload-clicker">
+                    <i data-lucide="camera" class="upload-icon"></i>
+                    <p>Drag and drop image, or click to upload</p>
+                    <input type="file" id="grievance-photo-file" accept="image/*" style="display: none;">
+                  </div>
+                  <div class="preview-container" id="photo-preview-box" style="display: none;">
+                    <img id="photo-preview-img" src="" alt="Grievance preview">
+                    <button class="remove-photo-btn" id="photo-remove-btn" type="button">
+                      <i data-lucide="x"></i>
+                    </button>
+                  </div>
+                </div>
+
+                <button type="submit" class="submit-btn" id="btn-grievance-submit">Submit Grievance Report</button>
+              </form>
+
+              <!-- Right AI Generated Letter Draft -->
+              <div class="grievance-ai-card card" id="grievance-ai-results-panel" style="display: none;">
+                <div class="card-header ai-glow-header">
+                  <div class="header-title-row">
+                    <i data-lucide="sparkles" class="ai-spark-icon"></i>
+                    <h3 id="txt-ai-letter-title">AI-Drafted Grievance Letter</h3>
+                  </div>
+                  <p class="card-subheader" id="txt-ai-letter-desc">Copy and send this formal request to your municipal councilor or department head:</p>
+                </div>
+                
+                <div class="ai-output-container">
+                  <pre class="ai-letter-body" id="grievance-letter-text"></pre>
+                </div>
+
+                <div class="ai-actions-row">
+                  <div class="letter-stats">
+                    <span class="badge" id="ai-est-resolution">Est. Resolution: 5 Days</span>
+                    <span class="badge priority" id="ai-issue-priority">Priority: Medium</span>
+                  </div>
+                  <button class="copy-action-btn" id="btn-copy-letter">
+                    <i data-lucide="copy"></i>
+                    <span id="txt-copy-btn">Copy Letter</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Grievance Tracker Panel -->
+          <div class="sub-tab-panel" id="sub-view-grievance-tracker">
+            <div class="tracker-list-card card">
+              <div class="card-header">
+                <h3 id="txt-tracker-title">Your Grievance Tracker</h3>
+                <p class="card-subheader" id="txt-tracker-subtitle">Monitor the real-time resolution status of your submitted complaints.</p>
+              </div>
+
+              <!-- List of active issues -->
+              <div class="tracker-list-wrapper" id="complaints-list-container">
+                <!-- Example Active Complaint -->
+                <div class="tracker-item">
+                  <div class="tracker-item-summary">
+                    <div class="tracker-main-info">
+                      <span class="tracker-badge roads">Roads</span>
+                      <h4>Broken Manhole on 5th Avenue</h4>
+                      <p class="tracker-meta">Filed: June 28, 2026 • Ref: #CV-4091</p>
+                    </div>
+                    <span class="status-indicator resolved">Resolved</span>
+                  </div>
+                  <!-- Timeline -->
+                  <div class="tracker-timeline">
+                    <div class="timeline-step completed">
+                      <div class="step-dot"></div>
+                      <span class="step-name">Submitted</span>
+                    </div>
+                    <div class="timeline-step completed">
+                      <div class="step-dot"></div>
+                      <span class="step-name">In Review</span>
+                    </div>
+                    <div class="timeline-step completed">
+                      <div class="step-dot"></div>
+                      <span class="step-name">Dispatched</span>
+                    </div>
+                    <div class="timeline-step completed">
+                      <div class="step-dot"></div>
+                      <span class="step-name">Resolved</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="tracker-item">
+                  <div class="tracker-item-summary">
+                    <div class="tracker-main-info">
+                      <span class="tracker-badge water">Water</span>
+                      <h4>Unregulated Water Leakage from Main Line</h4>
+                      <p class="tracker-meta">Filed: July 02, 2026 • Ref: #CV-4105</p>
+                    </div>
+                    <span class="status-indicator active">Dispatched</span>
+                  </div>
+                  <!-- Timeline -->
+                  <div class="tracker-timeline">
+                    <div class="timeline-step completed">
+                      <div class="step-dot"></div>
+                      <span class="step-name">Submitted</span>
+                    </div>
+                    <div class="timeline-step completed">
+                      <div class="step-dot"></div>
+                      <span class="step-name">In Review</span>
+                    </div>
+                    <div class="timeline-step active">
+                      <div class="step-dot"></div>
+                      <span class="step-name">Dispatched</span>
+                    </div>
+                    <div class="timeline-step">
+                      <div class="step-dot"></div>
+                      <span class="step-name">Resolved</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Tab 4: Schemes & Services (Eligibility Wizard + Simplifier) -->
+        <section class="tab-view" id="view-schemes">
+          <div class="section-title-block">
+            <h2 id="txt-schemes-header">Government Schemes & Services</h2>
+            <p id="txt-schemes-subtitle">Find schemes tailored to your profile. Simplify complex policy documents instantly.</p>
+          </div>
+
+          <div class="schemes-layout-grid">
+            
+            <!-- Left Side: Directory & Eligibility -->
+            <div class="schemes-main-column">
+              <!-- Search & Filter Controls -->
+              <div class="search-filter-card card">
+                <div class="search-box-row">
+                  <i data-lucide="search" class="search-icon"></i>
+                  <input type="text" id="scheme-search-input" placeholder="Search schemes (e.g., health, pension, solar)...">
+                  <button class="global-ai-search-btn" id="btn-global-ai-search">
+                    <i data-lucide="globe"></i>
+                    <span id="txt-global-search-btn">Search Global & Future Schemes (AI)</span>
+                  </button>
+                </div>
+                <div class="category-filters-row" id="filters-buttons-container">
+                  <button class="filter-btn active" data-category="all" id="btn-filter-all">All Schemes</button>
+                  <button class="filter-btn" data-category="student" id="btn-filter-student">Students</button>
+                  <button class="filter-btn" data-category="senior" id="btn-filter-senior">Senior Citizens</button>
+                  <button class="filter-btn" data-category="business" id="btn-filter-business">Business Owners</button>
+                  <button class="filter-btn" data-category="farmer" id="btn-filter-farmer">Farmers</button>
+                </div>
+              </div>
+
+              <!-- List of matching schemes -->
+              <div class="schemes-list-wrapper" id="schemes-list-container">
+                <!-- Dynamically rendered list of schemes -->
+              </div>
+            </div>
+
+            <!-- Right Side: Wizard and Simplifier -->
+            <div class="schemes-aside-column">
+              
+              <!-- Aadhaar Verification Card -->
+              <div class="aadhaar-verification-card card">
+                <div class="card-header">
+                  <div class="header-title-row">
+                    <i data-lucide="shield-check" class="aadhaar-shield-icon"></i>
+                    <h3 id="txt-aadhaar-header">Aadhaar Card Verification & Autofill</h3>
+                  </div>
+                  <p class="card-subheader" id="txt-aadhaar-subtitle">Verify your Aadhaar card using advanced Verhoeff check and OCR details extraction.</p>
+                </div>
+                <div class="aadhaar-body">
+                  <div class="form-group">
+                    <label for="aadhaar-num-input" id="lbl-aadhaar-input">Enter 12-Digit Aadhaar Number</label>
+                    <div class="aadhaar-input-wrapper">
+                      <input type="text" id="aadhaar-num-input" placeholder="e.g., 5291 8304 7412" maxlength="14">
+                      <div class="verification-badge" id="aadhaar-status-badge" style="display: none;">
+                        <i data-lucide="alert-circle" id="aadhaar-badge-icon"></i>
+                        <span id="aadhaar-badge-text">Invalid</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="form-group">
+                    <label id="lbl-aadhaar-upload">Upload Aadhaar Image (OCR Extraction)</label>
+                    <div class="aadhaar-upload-zone" id="aadhaar-upload-zone">
+                      <i data-lucide="scan-face" class="upload-icon"></i>
+                      <p id="txt-aadhaar-upload-help">Drag & drop Aadhaar scan or click to upload.</p>
+                      <input type="file" id="aadhaar-file-input" accept="image/*" style="display: none;">
+                    </div>
+                  </div>
+
+                  <div class="aadhaar-actions-row">
+                    <button class="submit-btn outline" id="btn-verify-aadhaar">Verify Aadhaar Details</button>
+                    <button class="submit-btn text-link" id="btn-demo-aadhaar">Load Demo Card (Mock OCR)</button>
+                  </div>
+
+                  <!-- OCR Result Panel -->
+                  <div class="ocr-results-box" id="aadhaar-ocr-results" style="display: none;">
+                    <div class="ocr-result-header">
+                      <i data-lucide="cpu" class="ocr-cpu-icon"></i>
+                      <span id="txt-ocr-title">Extracted Identity Metadata</span>
+                    </div>
+                    <div class="ocr-meta-grid">
+                      <div class="ocr-meta-item">
+                        <span class="ocr-meta-label">Name</span>
+                        <span class="ocr-meta-val" id="ocr-val-name">-</span>
+                      </div>
+                      <div class="ocr-meta-item">
+                        <span class="ocr-meta-label">Age</span>
+                        <span class="ocr-meta-val" id="ocr-val-age">-</span>
+                      </div>
+                      <div class="ocr-meta-item">
+                        <span class="ocr-meta-label">Gender</span>
+                        <span class="ocr-meta-val" id="ocr-val-gender">-</span>
+                      </div>
+                      <div class="ocr-meta-item">
+                        <span class="ocr-meta-label">Aadhaar No.</span>
+                        <span class="ocr-meta-val" id="ocr-val-number">-</span>
+                      </div>
+                    </div>
+                    <button class="submit-btn" id="btn-autofill-wizard" style="margin-top: 12px; display: none;">Autofill Eligibility Form</button>
+                  </div>
+                </div>
+              </div>
+              
+              <!-- Wizard Panel -->
+              <div class="eligibility-wizard-card card">
+                <div class="card-header">
+                  <h3 id="txt-wizard-header">Check Service & Scheme Eligibility</h3>
+                  <p class="card-subheader" id="txt-wizard-subtitle">Enter details below to see which public programs you qualify for and view document checklists.</p>
+                </div>
+                <form class="wizard-form" id="wizard-query-form" onsubmit="return false;">
+                  <div class="form-group-row">
+                    <div class="form-group">
+                      <label for="wizard-age-input" id="lbl-wizard-age">Your Age</label>
+                      <input type="number" id="wizard-age-input" min="1" max="120" value="30" required>
+                    </div>
+                    <div class="form-group">
+                      <label for="wizard-income-input" id="lbl-wizard-income">Annual Family Income ($)</label>
+                      <input type="number" id="wizard-income-input" min="0" value="35000" required>
+                    </div>
+                  </div>
+                  <div class="form-group">
+                    <label for="wizard-occupation-select" id="lbl-wizard-occupation">Occupation</label>
+                    <select id="wizard-occupation-select" required>
+                      <option value="" disabled selected id="lbl-wizard-occupation-pl">Select occupation...</option>
+                      <option value="student" id="opt-occ-student">Student</option>
+                      <option value="senior" id="opt-occ-senior">Retired / Senior</option>
+                      <option value="farmer" id="opt-occ-farmer">Farmer / Agriculturalist</option>
+                      <option value="business" id="opt-occ-business">Business Owner / Self-Employed</option>
+                      <option value="employed" id="opt-occ-employed">Salaried Employee</option>
+                      <option value="unemployed" id="opt-occ-unemployed">Unemployed</option>
+                    </select>
+                  </div>
+                  <button type="submit" class="submit-btn outline" id="btn-wizard-check">Analyze Eligibility & Documents</button>
+                </form>
+
+                <!-- Results of Wizard analysis -->
+                <div class="wizard-results-panel" id="wizard-results-box" style="display: none;">
+                  <h4 class="results-heading" id="txt-eligible-title">Recommended Programs & Checklist</h4>
+                  <div class="eligible-schemes-list" id="wizard-schemes-list">
+                    <!-- Recommended Schemes List -->
+                  </div>
+                  <div class="documents-checklist-section" style="display: none;" id="wizard-documents-section">
+                    <h5 id="txt-required-docs">Required Document Checklist</h5>
+                    <ul class="checkbox-checklist" id="wizard-documents-checklist">
+                      <!-- Checked items -->
+                    </ul>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Simplifier Panel -->
+              <div class="policy-simplifier-card card">
+                <div class="card-header">
+                  <h3 id="txt-simplifier-header">AI Policy Simplifier</h3>
+                  <p class="card-subheader" id="txt-simplifier-subtitle">Paste a complex policy paragraph, legal term, or official update to get a simplified explanation.</p>
+                </div>
+                <div class="simplifier-form">
+                  <textarea id="simplifier-text-input" placeholder="Paste complex text here (e.g., 'Pursuant to Section 4-B of the Welfare Provision Act of 2026, applicants seeking subventions under subsection C must submit validated income receipts...')" rows="3"></textarea>
+                  <button class="simplifier-action-btn" id="btn-simplifier-trigger">
+                    <i data-lucide="sparkles"></i>
+                    <span id="txt-simplifier-btn">Simplify Text with AI</span>
+                  </button>
+                </div>
+                <!-- Results wrapper -->
+                <div class="simplifier-results-panel" id="simplifier-results-box" style="display: none;">
+                  <h4 class="results-heading" id="txt-simplifier-result-title">Simplified Policy Breakdown</h4>
+                  <div class="simplifier-markdown-content" id="simplifier-output-text">
+                    <!-- Text printed out -->
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </section>
+
+        <!-- Tab 5: Settings -->
+        <section class="tab-view" id="view-settings">
+          <div class="settings-card card">
+            <div class="card-header">
+              <h2 id="txt-settings-title">Settings & System Configurations</h2>
+              <p class="card-subheader" id="txt-settings-subtitle">Configure your language, themes, and Gemini API keys for live AI integration.</p>
+            </div>
+            
+            <form class="settings-form" id="settings-config-form" onsubmit="return false;">
+              <div class="form-group">
+                <label for="settings-lang-select" id="lbl-settings-lang">Preferred Interface Language</label>
+                <select id="settings-lang-select">
+                  <option value="en">English (US/UK)</option>
+                  <option value="hi">हिन्दी (Hindi)</option>
+                  <option value="es">Español (Spanish)</option>
+                  <option value="fr">Français (French)</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="settings-theme-select" id="lbl-settings-theme">Color Theme Mode</label>
+                <select id="settings-theme-select">
+                  <option value="dark" id="opt-theme-dark">Glass Dark Mode</option>
+                  <option value="light" id="opt-theme-light">Glass Light Mode</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="settings-apikey-input" id="lbl-settings-apikey">Gemini API Key (Optional)</label>
+                <input type="password" id="settings-apikey-input" placeholder="AIzaSy...">
+                <p class="input-help-text" id="lbl-settings-apikey-help">Enter your Gemini API key from Google AI Studio. This allows the AI Companion and Policy Simplifier to make real-time, smart calls directly from your browser. Keys are saved locally on your device.</p>
+              </div>
+
+              <div class="form-actions-row">
+                <button type="submit" class="submit-btn" id="btn-save-settings">Save Configurations</button>
+              </div>
+            </form>
+
+            <div class="toast-alert" id="settings-save-toast">
+              <i data-lucide="check-circle"></i>
+              <span id="txt-settings-saved-msg">Configurations updated successfully!</span>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </main>
+
+  </div>
+
+  <!-- Scripts -->
+  <script src="data.js"></script>
+  <script src="ai.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
